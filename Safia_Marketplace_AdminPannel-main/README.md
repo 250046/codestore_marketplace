@@ -1,74 +1,106 @@
-# React + TypeScript + Vite
+# Safia Marketplace — Admin Panel
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 + TypeScript + Vite + Tailwind 4.
 
-Currently, two official plugins are available:
+This is the **internal admin panel** for managing products, categories, banners, services, suppliers, users, and roles. It talks to the same FastAPI backend as the public storefront.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Storefront repo: [Safia_Marketplace_Frontend](https://github.com/Safia-Bakery/Safia_Marketplace_Frontend)
+- Backend repo: [Safia_Marketplace_Backend](https://github.com/Safia-Bakery/Safia_Marketplace_Backend)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 1. Local development
 
-## Expanding the ESLint configuration
+### Prerequisites
+- Node.js 18+ (tested on 20+).
+- The [backend](https://github.com/Safia-Bakery/Safia_Marketplace_Backend) running locally on `http://localhost:8000`.
+- An admin user in the backend database (see backend README — `python create_admin.py` bootstraps `admin@safia.uz`).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Setup
+```bash
+npm install
+cp .env.example .env       # default points at http://localhost:8000
+npm run dev                # http://localhost:5174
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Then open <http://localhost:5174> and sign in via Google with the admin email.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+> The dev server also proxies `/api/*` to `http://localhost:8000` (see [vite.config.ts](vite.config.ts)). With `VITE_API_URL` set, the in-app fetches use that absolute URL — the proxy is mainly a fallback.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## 2. Environment variables
+
+| Variable | Purpose | Example |
+|---|---|---|
+| `VITE_API_URL` | Backend base URL (no trailing slash) | dev: `http://localhost:8000` · prod: `https://api.marketplace.safiabakery.uz` |
+
+See [.env.example](.env.example).
+
+---
+
+## 3. Production build
+
+```bash
+npm ci
+VITE_API_URL=https://api.marketplace.safiabakery.uz npm run build
+# Output: dist/   (static files)
 ```
-# Safia_Marketplace_AdminPannel
+
+### nginx example
+```nginx
+server {
+  listen 443 ssl http2;
+  server_name admin.marketplace.safiabakery.uz;
+  root /srv/safia/admin/dist;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+
+  location /assets/ {
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    try_files $uri =404;
+  }
+}
+```
+
+### Backend prerequisites
+For admin OAuth to work in production, the backend must:
+1. Be reachable at the URL you set in `VITE_API_URL`.
+2. Have `https://admin.marketplace.safiabakery.uz` in its `CORS_ORIGINS`.
+3. Have its `ADMIN_URL` env var set to `https://admin.marketplace.safiabakery.uz` (so OAuth redirects back here).
+4. Have `https://api.marketplace.safiabakery.uz/api/auth/google/callback` registered in Google Cloud Console.
+5. Have the admin's email in the `admin_users` table — admins can't self-register.
+
+---
+
+## 4. Auth flow
+
+1. User clicks **Login with Google** on `/admin/login`
+2. Frontend hits backend's admin login endpoint, which sets an `admin_oauth_flow` flag in the session and redirects to Google
+3. Google → backend OAuth callback → backend looks up the email in `admin_users`
+   - **Email not in `admin_users`** → redirect to `/admin/login?error=Access denied…`
+   - **Email found** → backend signs an admin JWT, redirects to `{ADMIN_URL}/admin/callback?token=…`
+4. [`AdminCallbackPage`](src/pages/admin/AdminCallbackPage.tsx) stores the token in `localStorage.admin_token` and routes to the dashboard
+5. [`AdminAuthContext`](src/contexts/AdminAuthContext.tsx) reads the token and hydrates the admin user; the API helper auto-clears the token on 401
+
+The token key (`admin_token`) is intentionally different from the storefront's (`access_token`) so a user can be signed in to both at once.
+
+---
+
+## 5. Available scripts
+
+| Script | Purpose |
+|---|---|
+| `npm run dev` | Vite dev server with HMR on port 5174 |
+| `npm run build` | Type-check + production build into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | ESLint |
+
+---
+
+## 6. Tech stack
+
+React 19 · TypeScript · Vite 7 · Tailwind 4 · React Router 7 · Lucide React (icons).

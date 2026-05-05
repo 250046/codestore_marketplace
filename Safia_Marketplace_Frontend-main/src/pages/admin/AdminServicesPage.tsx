@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import AdminLayout from '../../components/admin/AdminLayout';
 import { useAdminAuth, adminApi } from '../../contexts/AdminAuthContext';
+import * as LucideIcons from 'lucide-react';
 import {
   Plus,
   Edit2,
@@ -14,6 +15,13 @@ import {
   EyeOff,
   DollarSign
 } from 'lucide-react';
+
+function ServiceIcon({ name }: { name: string | null }) {
+  if (!name) return <Wrench className="w-5 h-5 text-slate-400" />;
+  const LucideIcon = (LucideIcons as Record<string, any>)[name];
+  if (LucideIcon) return <LucideIcon className="w-5 h-5 text-slate-600" />;
+  return <span className="text-xl">{name}</span>;
+}
 
 interface Service {
   id: number;
@@ -217,11 +225,7 @@ export default function AdminServicesPage() {
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center">
-                            {service.icon ? (
-                              <span className="text-xl">{service.icon}</span>
-                            ) : (
-                              <Wrench className="w-5 h-5 text-slate-400" />
-                            )}
+                            <ServiceIcon name={service.icon} />
                           </div>
                           <div>
                             <p className="font-medium text-slate-900">{service.name}</p>

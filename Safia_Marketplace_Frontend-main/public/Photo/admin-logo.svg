@@ -1,12 +1,6 @@
 <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Codestore Admin">
-  <defs>
-    <linearGradient id="csAdminBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1E3A8A"/>
-      <stop offset="100%" stop-color="#2563EB"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#csAdminBg)"/>
-  <path d="M22 20 L13 32 L22 44" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <path d="M42 20 L51 32 L42 44" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <path d="M37 19 L27 45" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <rect width="64" height="64" rx="12" fill="#0F172A"/>
+  <path d="M22 20 L13 32 L22 44" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M42 20 L51 32 L42 44" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M37 19 L27 45" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none"/>
 </svg>

@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -15,22 +17,29 @@ from app.models import (
 # Create database tables
 Base.metadata.create_all(bind=engine)
 
+# Ensure uploads directory exists before mounting StaticFiles
+os.makedirs("static/uploads", exist_ok=True)
+
 app = FastAPI(
     title="Safia Marketplace API",
     description="Backend API for Safia Marketplace",
     version="1.0.0"
 )
 
-# Session middleware (required for OAuth)
+# Session middleware (required for OAuth state during the redirect dance).
+# In production (HTTPS), mark the cookie Secure so browsers will send it.
+is_production = settings.ENVIRONMENT.lower() == "production"
 app.add_middleware(
     SessionMiddleware,
-    secret_key=settings.SECRET_KEY
+    secret_key=settings.SECRET_KEY,
+    https_only=is_production,
+    same_site="lax",
 )
 
 # CORS configuration
-cors_origins = [origin.strip() for origin in settings.CORS_ORIGINS.split(",")]
-# Add admin panel origin
-if "http://localhost:5174" not in cors_origins:
+cors_origins = [origin.strip() for origin in settings.CORS_ORIGINS.split(",") if origin.strip()]
+# In dev, also accept the admin panel origin even if it's not listed.
+if not is_production and "http://localhost:5174" not in cors_origins:
     cors_origins.append("http://localhost:5174")
 
 app.add_middleware(

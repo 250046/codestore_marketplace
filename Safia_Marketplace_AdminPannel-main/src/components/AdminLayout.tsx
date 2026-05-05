@@ -53,11 +53,11 @@ export default function AdminLayout() {
         {/* Brand */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-blue-800/70 bg-gradient-to-r from-blue-950 via-indigo-950 to-blue-950">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-xl bg-white/10 ring-1 ring-white/20 flex items-center justify-center overflow-hidden shrink-0">
+            <div className="w-10 h-10 flex items-center justify-center shrink-0">
               <img
                 src="/Photo/logo.svg"
                 alt="Codestore Marketplace logo"
-                className="w-8 h-8 object-contain"
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="min-w-0">

@@ -1,3 +1,4 @@
+# ===== Logs =====
 logs
 *.log
 npm-debug.log*
@@ -6,15 +7,19 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# ===== Node (only if a tool ever installs deps here) =====
 node_modules
 dist
 dist-ssr
 *.local
+
+# ===== Python virtualenvs =====
 ./venv
 .venv
 /.venv
 venv
 
+# ===== Editor / OS =====
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -24,6 +29,30 @@ venv
 *.njsproj
 *.sln
 *.sw?
-.env
+
+# ===== Python bytecode =====
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# ===== Secrets =====
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ===== Local databases / backups =====
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.dump
+*.sql
+
+# ===== User-uploaded content (runtime) =====
+# Keep the directory but ignore everything inside it (except .gitkeep).
+static/uploads/*
+!static/uploads/.gitkeep
