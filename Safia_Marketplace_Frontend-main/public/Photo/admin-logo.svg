@@ -1,20 +1,12 @@
-<svg width="125" height="125" viewBox="0 0 125 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Codestore Admin">
   <defs>
-    <linearGradient id="bg" x1="12" y1="12" x2="113" y2="113" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#2563EB"/>
-      <stop offset="1" stop-color="#1E3A8A"/>
-    </linearGradient>
-    <linearGradient id="shine" x1="27" y1="25" x2="98" y2="100" gradientUnits="userSpaceOnUse">
-      <stop stop-color="white" stop-opacity="0.32"/>
-      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    <linearGradient id="csAdminBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#2563EB"/>
     </linearGradient>
   </defs>
-
-  <rect x="7" y="7" width="111" height="111" rx="30" fill="url(#bg)"/>
-  <path d="M29 29H96V96H29V29Z" fill="url(#shine)"/>
-
-  <path
-    d="M83.8 42.7C79.5 38.5 73.3 36 65.8 36C53.3 36 45.2 42.2 45.2 51.6C45.2 59 50.4 63.2 61.4 65.9L68.5 67.6C73.4 68.8 75.6 70.3 75.6 72.9C75.6 76.3 71.9 78.6 65.8 78.6C59 78.6 53.9 75.8 50.7 70.4L40.8 76.1C45.7 84.2 54.2 89 65.6 89C79 89 87.9 82.3 87.9 72C87.9 64 82.5 59.6 72.1 57L64.8 55.2C59.8 54 57.5 52.4 57.5 49.8C57.5 46.7 60.7 44.6 65.9 44.6C71.5 44.6 75.7 46.7 78.4 50.8L83.8 42.7Z"
-    fill="white"
-  />
+  <rect width="64" height="64" rx="14" fill="url(#csAdminBg)"/>
+  <path d="M22 20 L13 32 L22 44" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M42 20 L51 32 L42 44" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M37 19 L27 45" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round" fill="none"/>
 </svg>

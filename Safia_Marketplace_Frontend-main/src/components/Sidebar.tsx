@@ -1,4 +1,4 @@
-import { Home, Package, Wrench, Building2, HelpCircle, User, GraduationCap, Truck, Briefcase, X } from 'lucide-react';
+import { Home, Package, Wrench, Building2, HelpCircle, User, Truck, X } from 'lucide-react';
 
 interface NavSection {
   title: string;
@@ -17,10 +17,8 @@ const navSections: NavSection[] = [
     title: 'MARKETPLACE',
     items: [
       { label: 'General', icon: <Home size={20} />, path: '/' },
-      { label: 'Codestore Campus', icon: <GraduationCap size={20} />, path: '/campus' },
       { label: 'Product catalog', icon: <Package size={20} />, path: '/catalog' },
       { label: 'Suppliers', icon: <Truck size={20} />, path: '/suppliers' },
-      { label: 'Codestore Internship', icon: <Briefcase size={20} />, path: '/internship' },
     ],
   },
   {

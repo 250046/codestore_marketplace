@@ -45,7 +45,11 @@ export const api = {
       const response = await fetch(`${API_BASE_URL}/api/auth/me`, {
         headers: getAuthHeaders()
       });
-      if (!response.ok) throw new Error('Not authenticated');
+      if (!response.ok) {
+        const err = new Error('Not authenticated') as Error & { status?: number };
+        err.status = response.status;
+        throw err;
+      }
       return response.json();
     }
   },

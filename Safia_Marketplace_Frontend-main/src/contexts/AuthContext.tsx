@@ -71,10 +71,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(userData);
     } catch (error) {
       console.error('[Auth] Auth check failed:', error);
-      // Avoid removing a fresh token that may have been set by OAuth callback.
-      const currentToken = localStorage.getItem('access_token');
-      if (currentToken === tokenAtStart) {
-        localStorage.removeItem('access_token');
+      // Only clear the token on an actual auth failure (401). Network errors or
+      // an aborted fetch (e.g. when the OAuth callback page navigates away
+      // mid-request) should leave the token in place so the next page load can
+      // retry it.
+      const status = (error as { status?: number } | undefined)?.status;
+      if (status === 401) {
+        const currentToken = localStorage.getItem('access_token');
+        if (currentToken === tokenAtStart) {
+          localStorage.removeItem('access_token');
+        }
       }
       setUser(null);
     } finally {

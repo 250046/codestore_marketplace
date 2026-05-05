@@ -10,7 +10,6 @@ import LoginPage from './pages/LoginPage';
 import AuthCallbackPage from './pages/AuthCallbackPage';
 import AccountPage from './pages/AccountPage';
 import CartPage from './pages/CartPage';
-import SafiaCampusPage from './pages/SafiaCampusPage';
 import SuppliersPage from './pages/SuppliersPage';
 import AuthErrorPage from './pages/AuthErrorPage';
 
@@ -126,11 +125,6 @@ function AppRoutes({ path }: { path: string }) {
 
   if (path === '/catalog') {
     return <CatalogPage />;
-  }
-
-  // Safia Campus
-  if (path === '/campus') {
-    return <SafiaCampusPage />;
   }
 
   // Suppliers
